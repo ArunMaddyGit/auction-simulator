@@ -1,0 +1,497 @@
+{
+  "auction_id": "AUC-0037",
+  "item": {
+    "imp_id": "imp-AUC-0037",
+    "ad_unit_code": "div-gpt-skyscraper",
+    "media_type": "native",
+    "banner_sizes": "1x1",
+    "placement_type": "below_the_fold",
+    "domain": "sports.example.com",
+    "page_url": "https://sports.example.com/article-4892",
+    "geo_country": "IN",
+    "geo_region": "MH",
+    "device_type": "desktop",
+    "os": "windows",
+    "browser": "other",
+    "floor_price": 4.74,
+    "auction_type": 1,
+    "timeout": 500,
+    "deal_id": "",
+    "inventory_category": "IAB9-1",
+    "user_segment": "sports_fan",
+    "gdpr": false,
+    "coppa_flag": false
+  },
+  "winning_bid": {
+    "bid_id": "AUC-0037-0007-1774784932805304800",
+    "auction_id": "AUC-0037",
+    "bidder_id": "0007",
+    "amount": 6.61,
+    "timestamp": "2026-03-29T17:18:52.8053048+05:30",
+    "latency": 79830900
+  },
+  "all_bids": [
+    {
+      "bid_id": "AUC-0037-0006-1774784932725473900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0006",
+      "amount": 4.75,
+      "timestamp": "2026-03-29T17:18:52.7254739+05:30",
+      "latency": 0
+    },
+    {
+      "bid_id": "AUC-0037-0069-1774784932730768000",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0069",
+      "amount": 4.99,
+      "timestamp": "2026-03-29T17:18:52.730768+05:30",
+      "latency": 5294100
+    },
+    {
+      "bid_id": "AUC-0037-0096-1774784932744259900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0096",
+      "amount": 5.41,
+      "timestamp": "2026-03-29T17:18:52.7442599+05:30",
+      "latency": 18786000
+    },
+    {
+      "bid_id": "AUC-0037-0023-1774784932744259900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0023",
+      "amount": 4.96,
+      "timestamp": "2026-03-29T17:18:52.7442599+05:30",
+      "latency": 18786000
+    },
+    {
+      "bid_id": "AUC-0037-0040-1774784932744259900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0040",
+      "amount": 6.16,
+      "timestamp": "2026-03-29T17:18:52.7442599+05:30",
+      "latency": 18786000
+    },
+    {
+      "bid_id": "AUC-0037-0044-1774784932745258800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0044",
+      "amount": 5.57,
+      "timestamp": "2026-03-29T17:18:52.7452588+05:30",
+      "latency": 19784900
+    },
+    {
+      "bid_id": "AUC-0037-0011-1774784932745258800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0011",
+      "amount": 5.36,
+      "timestamp": "2026-03-29T17:18:52.7452588+05:30",
+      "latency": 19784900
+    },
+    {
+      "bid_id": "AUC-0037-0024-1774784932745258800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0024",
+      "amount": 5.05,
+      "timestamp": "2026-03-29T17:18:52.7452588+05:30",
+      "latency": 19784900
+    },
+    {
+      "bid_id": "AUC-0037-0062-1774784932745258800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0062",
+      "amount": 5.38,
+      "timestamp": "2026-03-29T17:18:52.7452588+05:30",
+      "latency": 19784900
+    },
+    {
+      "bid_id": "AUC-0037-0028-1774784932757921200",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0028",
+      "amount": 5.16,
+      "timestamp": "2026-03-29T17:18:52.7579212+05:30",
+      "latency": 32447300
+    },
+    {
+      "bid_id": "AUC-0037-0065-1774784932758909400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0065",
+      "amount": 5.78,
+      "timestamp": "2026-03-29T17:18:52.7589094+05:30",
+      "latency": 33435500
+    },
+    {
+      "bid_id": "AUC-0037-0094-1774784932758909400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0094",
+      "amount": 4.97,
+      "timestamp": "2026-03-29T17:18:52.7589094+05:30",
+      "latency": 33435500
+    },
+    {
+      "bid_id": "AUC-0037-0077-1774784932758909400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0077",
+      "amount": 5.51,
+      "timestamp": "2026-03-29T17:18:52.7589094+05:30",
+      "latency": 33435500
+    },
+    {
+      "bid_id": "AUC-0037-0017-1774784932774131300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0017",
+      "amount": 5.81,
+      "timestamp": "2026-03-29T17:18:52.7741313+05:30",
+      "latency": 48657400
+    },
+    {
+      "bid_id": "AUC-0037-0051-1774784932774131300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0051",
+      "amount": 5.33,
+      "timestamp": "2026-03-29T17:18:52.7741313+05:30",
+      "latency": 48657400
+    },
+    {
+      "bid_id": "AUC-0037-0018-1774784932774131300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0018",
+      "amount": 4.84,
+      "timestamp": "2026-03-29T17:18:52.7741313+05:30",
+      "latency": 48657400
+    },
+    {
+      "bid_id": "AUC-0037-0097-1774784932774131300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0097",
+      "amount": 4.77,
+      "timestamp": "2026-03-29T17:18:52.7741313+05:30",
+      "latency": 48657400
+    },
+    {
+      "bid_id": "AUC-0037-0088-1774784932774131300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0088",
+      "amount": 4.82,
+      "timestamp": "2026-03-29T17:18:52.7741313+05:30",
+      "latency": 48657400
+    },
+    {
+      "bid_id": "AUC-0037-0026-1774784932789065500",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0026",
+      "amount": 4.84,
+      "timestamp": "2026-03-29T17:18:52.7890655+05:30",
+      "latency": 63591600
+    },
+    {
+      "bid_id": "AUC-0037-0049-1774784932789065500",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0049",
+      "amount": 5.6,
+      "timestamp": "2026-03-29T17:18:52.7890655+05:30",
+      "latency": 63591600
+    },
+    {
+      "bid_id": "AUC-0037-0010-1774784932789065500",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0010",
+      "amount": 5.45,
+      "timestamp": "2026-03-29T17:18:52.7890655+05:30",
+      "latency": 63591600
+    },
+    {
+      "bid_id": "AUC-0037-0005-1774784932790078900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0005",
+      "amount": 4.94,
+      "timestamp": "2026-03-29T17:18:52.7900789+05:30",
+      "latency": 64605000
+    },
+    {
+      "bid_id": "AUC-0037-0078-1774784932790078900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0078",
+      "amount": 6.14,
+      "timestamp": "2026-03-29T17:18:52.7900789+05:30",
+      "latency": 64605000
+    },
+    {
+      "bid_id": "AUC-0037-0007-1774784932805304800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0007",
+      "amount": 6.61,
+      "timestamp": "2026-03-29T17:18:52.8053048+05:30",
+      "latency": 79830900
+    },
+    {
+      "bid_id": "AUC-0037-0093-1774784932805304800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0093",
+      "amount": 5.44,
+      "timestamp": "2026-03-29T17:18:52.8053048+05:30",
+      "latency": 79830900
+    },
+    {
+      "bid_id": "AUC-0037-0063-1774784932805304800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0063",
+      "amount": 5.64,
+      "timestamp": "2026-03-29T17:18:52.8053048+05:30",
+      "latency": 79830900
+    },
+    {
+      "bid_id": "AUC-0037-0074-1774784932805304800",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0074",
+      "amount": 5.44,
+      "timestamp": "2026-03-29T17:18:52.8053048+05:30",
+      "latency": 79830900
+    },
+    {
+      "bid_id": "AUC-0037-0033-1774784932820878700",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0033",
+      "amount": 4.75,
+      "timestamp": "2026-03-29T17:18:52.8208787+05:30",
+      "latency": 95404800
+    },
+    {
+      "bid_id": "AUC-0037-0013-1774784932820878700",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0013",
+      "amount": 4.75,
+      "timestamp": "2026-03-29T17:18:52.8208787+05:30",
+      "latency": 95404800
+    },
+    {
+      "bid_id": "AUC-0037-0073-1774784932820878700",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0073",
+      "amount": 5.74,
+      "timestamp": "2026-03-29T17:18:52.8208787+05:30",
+      "latency": 95404800
+    },
+    {
+      "bid_id": "AUC-0037-0079-1774784932822081900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0079",
+      "amount": 5.03,
+      "timestamp": "2026-03-29T17:18:52.8220819+05:30",
+      "latency": 96608000
+    },
+    {
+      "bid_id": "AUC-0037-0068-1774784932822081900",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0068",
+      "amount": 6.07,
+      "timestamp": "2026-03-29T17:18:52.8220819+05:30",
+      "latency": 96608000
+    },
+    {
+      "bid_id": "AUC-0037-0001-1774784932824062100",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0001",
+      "amount": 5.18,
+      "timestamp": "2026-03-29T17:18:52.8240621+05:30",
+      "latency": 98588200
+    },
+    {
+      "bid_id": "AUC-0037-0071-1774784932836828100",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0071",
+      "amount": 4.81,
+      "timestamp": "2026-03-29T17:18:52.8368281+05:30",
+      "latency": 111354200
+    },
+    {
+      "bid_id": "AUC-0037-0045-1774784932837462200",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0045",
+      "amount": 5.82,
+      "timestamp": "2026-03-29T17:18:52.8374622+05:30",
+      "latency": 111988300
+    },
+    {
+      "bid_id": "AUC-0037-0027-1774784932852510000",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0027",
+      "amount": 4.8,
+      "timestamp": "2026-03-29T17:18:52.85251+05:30",
+      "latency": 127036100
+    },
+    {
+      "bid_id": "AUC-0037-0035-1774784932868749400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0035",
+      "amount": 6.13,
+      "timestamp": "2026-03-29T17:18:52.8687494+05:30",
+      "latency": 143275500
+    },
+    {
+      "bid_id": "AUC-0037-0031-1774784932868749400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0031",
+      "amount": 4.99,
+      "timestamp": "2026-03-29T17:18:52.8687494+05:30",
+      "latency": 143275500
+    },
+    {
+      "bid_id": "AUC-0037-0058-1774784932868749400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0058",
+      "amount": 5.59,
+      "timestamp": "2026-03-29T17:18:52.8687494+05:30",
+      "latency": 143275500
+    },
+    {
+      "bid_id": "AUC-0037-0008-1774784932884145000",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0008",
+      "amount": 5.3,
+      "timestamp": "2026-03-29T17:18:52.884145+05:30",
+      "latency": 158671100
+    },
+    {
+      "bid_id": "AUC-0037-0087-1774784932884145000",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0087",
+      "amount": 5.06,
+      "timestamp": "2026-03-29T17:18:52.884145+05:30",
+      "latency": 158671100
+    },
+    {
+      "bid_id": "AUC-0037-0020-1774784932884145000",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0020",
+      "amount": 5.26,
+      "timestamp": "2026-03-29T17:18:52.884145+05:30",
+      "latency": 158671100
+    },
+    {
+      "bid_id": "AUC-0037-0060-1774784932900007600",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0060",
+      "amount": 4.77,
+      "timestamp": "2026-03-29T17:18:52.9000076+05:30",
+      "latency": 174533700
+    },
+    {
+      "bid_id": "AUC-0037-0082-1774784932900007600",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0082",
+      "amount": 5.67,
+      "timestamp": "2026-03-29T17:18:52.9000076+05:30",
+      "latency": 174533700
+    },
+    {
+      "bid_id": "AUC-0037-0059-1774784932914737300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0059",
+      "amount": 5.63,
+      "timestamp": "2026-03-29T17:18:52.9147373+05:30",
+      "latency": 189263400
+    },
+    {
+      "bid_id": "AUC-0037-0053-1774784932914737300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0053",
+      "amount": 6.31,
+      "timestamp": "2026-03-29T17:18:52.9147373+05:30",
+      "latency": 189263400
+    },
+    {
+      "bid_id": "AUC-0037-0047-1774784932914737300",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0047",
+      "amount": 5.03,
+      "timestamp": "2026-03-29T17:18:52.9147373+05:30",
+      "latency": 189263400
+    },
+    {
+      "bid_id": "AUC-0037-0090-1774784932930490400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0090",
+      "amount": 6.04,
+      "timestamp": "2026-03-29T17:18:52.9304904+05:30",
+      "latency": 205016500
+    },
+    {
+      "bid_id": "AUC-0037-0091-1774784932930490400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0091",
+      "amount": 5.58,
+      "timestamp": "2026-03-29T17:18:52.9304904+05:30",
+      "latency": 205016500
+    },
+    {
+      "bid_id": "AUC-0037-0009-1774784932945403100",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0009",
+      "amount": 6.07,
+      "timestamp": "2026-03-29T17:18:52.9454031+05:30",
+      "latency": 219929200
+    },
+    {
+      "bid_id": "AUC-0037-0070-1774784932945403100",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0070",
+      "amount": 5.46,
+      "timestamp": "2026-03-29T17:18:52.9454031+05:30",
+      "latency": 219929200
+    },
+    {
+      "bid_id": "AUC-0037-0036-1774784932960330500",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0036",
+      "amount": 5.08,
+      "timestamp": "2026-03-29T17:18:52.9603305+05:30",
+      "latency": 234856600
+    },
+    {
+      "bid_id": "AUC-0037-0039-1774784932960330500",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0039",
+      "amount": 5.91,
+      "timestamp": "2026-03-29T17:18:52.9603305+05:30",
+      "latency": 234856600
+    },
+    {
+      "bid_id": "AUC-0037-0098-1774784932976648700",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0098",
+      "amount": 5.37,
+      "timestamp": "2026-03-29T17:18:52.9766487+05:30",
+      "latency": 251174800
+    },
+    {
+      "bid_id": "AUC-0037-0050-1774784933024181600",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0050",
+      "amount": 5.47,
+      "timestamp": "2026-03-29T17:18:53.0241816+05:30",
+      "latency": 298707700
+    },
+    {
+      "bid_id": "AUC-0037-0080-1774784933039881400",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0080",
+      "amount": 5.94,
+      "timestamp": "2026-03-29T17:18:53.0398814+05:30",
+      "latency": 314407500
+    },
+    {
+      "bid_id": "AUC-0037-0029-1774784933103154000",
+      "auction_id": "AUC-0037",
+      "bidder_id": "0029",
+      "amount": 5.17,
+      "timestamp": "2026-03-29T17:18:53.103154+05:30",
+      "latency": 377680100
+    }
+  ],
+  "total_bidders": 100,
+  "bids_received": 57,
+  "start_time": "2026-03-29T17:18:52.7108221+05:30",
+  "end_time": "2026-03-29T17:18:53.1214807+05:30",
+  "duration": 410658600,
+  "timed_out": false
+}

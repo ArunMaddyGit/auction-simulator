@@ -54,15 +54,13 @@ func TestSimulationSummary_MarshalJSON_Valid(t *testing.T) {
 	start := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	end := time.Date(2026, 1, 1, 1, 0, 0, 0, time.UTC)
 	s := SimulationSummary{
-		TotalAuctions:          10,
-		CompletedAuctions:      9,
-		TotalBidders:           100,
-		FirstAuctionStart:      start,
-		LastAuctionEnd:         end,
-		TotalDuration:          time.Hour,
-		AverageAuctionDuration: time.Minute,
-		TotalBidsPlaced:        500,
-		AuctionsWithNoBids:     1,
+		TotalAuctions:     10,
+		CompletedAuctions: 9,
+		TotalBidders:      100,
+		FirstAuctionStart: start,
+		LastAuctionEnd:    end,
+		TotalDuration:     end.Sub(start),
+		AuctionsWithNoBids: 1,
 		ResourceConfig: ResourceConfig{
 			MaxVCPUs:         4,
 			MaxMemoryMB:      1024,

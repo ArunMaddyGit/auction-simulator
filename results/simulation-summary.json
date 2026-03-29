@@ -1,0 +1,16 @@
+{
+  "total_auctions": 40,
+  "completed_auctions": 40,
+  "total_bidders": 100,
+  "first_auction_start": "2026-03-29T17:18:52.701985+05:30",
+  "last_auction_end": "2026-03-29T17:18:53.2179822+05:30",
+  "total_duration": 515997200,
+  "auctions_with_no_bids": 0,
+  "resource_config": {
+    "vcpus_limit": 0,
+    "memory_mb_limit": 0,
+    "num_auctions": 40,
+    "num_bidders": 100,
+    "auction_timeout_ms": 500
+  }
+}

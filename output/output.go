@@ -3,7 +3,6 @@ package output
 import (
 	"encoding/json"
 	"fmt"
-	"math"
 	"os"
 	"path/filepath"
 	"time"
@@ -19,7 +18,7 @@ func ResultsPath(outputRoot string) string {
 	return filepath.Join(outputRoot, ResultsSubdir)
 }
 
-// OutputWriter writes JSON and text under outputRoot/results/ only — never next to output/output.go.
+// OutputWriter writes JSON and text under outputRoot/results/
 type OutputWriter struct {
 	outputRoot  string
 	resultsDir  string
@@ -91,54 +90,35 @@ func (w *OutputWriter) WriteTextReport(summary models.SimulationSummary, results
 	fmt.Fprintf(f, "Simulation end: %s\n", summary.LastAuctionEnd.Format(time.RFC3339))
 	fmt.Fprintf(f, "Total duration (ms): %d\n", summary.TotalDuration.Milliseconds())
 	rc := summary.ResourceConfig
-	fmt.Fprintf(f, "Resource config: vCPUs=%d, memory limit MB=%d\n", rc.MaxVCPUs, rc.MaxMemoryMB)
+	fmt.Fprintf(f, "vCPUs limit           : %d\n", rc.MaxVCPUs)
+	if rc.MaxMemoryMB > 0 {
+		fmt.Fprintf(f, "Memory limit          : %dMB\n", rc.MaxMemoryMB)
+	} else {
+		fmt.Fprintln(f, "Memory limit          : off")
+	}
 	fmt.Fprintf(f, "\n")
 
-	fmt.Fprintf(f, "AuctionID\tAdUnitCode\tMediaType\tGeoCountry\tFloorPrice\tBids Received\tWinner BidderID\tWinning CPM\tDuration(ms)\tTimedOut\n")
+	fmt.Fprintf(f, "AuctionID\tFloorPrice\tWinningBid\tWinnerBidderID\tBidsReceived\tDuration(ms)\tTimedOut\n")
 	for _, r := range results {
 		winnerID := "NO_BID"
-		winCPM := "NO_BID"
+		winBid := "NO_BID"
 		if r.WinningBid != nil {
 			winnerID = r.WinningBid.BidderID
-			winCPM = fmt.Sprintf("%.2f", r.WinningBid.Amount)
+			winBid = fmt.Sprintf("%.2f", r.WinningBid.Amount)
 		}
-		fmt.Fprintf(f, "%s\t%s\t%s\t%s\t%.2f\t%d\t%s\t%s\t%d\t%t\n",
+		fmt.Fprintf(f, "%s\t%.2f\t%s\t%s\t%d\t%d\t%t\n",
 			r.AuctionID,
-			r.Item.AdUnitCode,
-			r.Item.MediaType,
-			r.Item.GeoCountry,
 			r.Item.FloorPrice,
-			r.BidsReceived,
+			winBid,
 			winnerID,
-			winCPM,
+			r.BidsReceived,
 			r.Duration.Milliseconds(),
 			r.TimedOut,
 		)
 	}
 
 	fmt.Fprintf(f, "\nSUMMARY STATISTICS\n")
-	fmt.Fprintf(f, "Total bids placed: %d\n", summary.TotalBidsPlaced)
 	fmt.Fprintf(f, "Auctions with no bids: %d\n", summary.AuctionsWithNoBids)
-
-	avgBids := 0.0
-	if summary.TotalAuctions > 0 {
-		avgBids = float64(summary.TotalBidsPlaced) / float64(summary.TotalAuctions)
-	}
-	fmt.Fprintf(f, "Average bids per auction: %.2f\n", avgBids)
-
-	var cpmSum float64
-	var cpmN int
-	for _, r := range results {
-		if r.WinningBid != nil {
-			cpmSum += r.WinningBid.Amount
-			cpmN++
-		}
-	}
-	avgCPM := 0.0
-	if cpmN > 0 {
-		avgCPM = math.Round(cpmSum/float64(cpmN)*100) / 100
-	}
-	fmt.Fprintf(f, "Average winning CPM: %.2f\n", avgCPM)
 
 	return nil
 }

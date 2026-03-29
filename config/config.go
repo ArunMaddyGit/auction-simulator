@@ -9,9 +9,9 @@ import (
 const (
 	DefaultNumBidders       = 100
 	DefaultNumAuctions      = 40
-	DefaultAuctionTimeoutMS = 500
-	DefaultMaxVCPUs         = 0
-	DefaultMaxMemoryMB      = 512
+	DefaultAuctionTimeoutMS = 500 // 500ms = default timeout for each auction
+	DefaultMaxVCPUs         = 0   // 0 = use all available
+	DefaultMaxMemoryMB      = 0   // 0 = no memory limit (see ResourceManager.Apply)
 )
 
 // Config holds runtime settings; embedded fields are promoted.
@@ -19,7 +19,7 @@ type Config struct {
 	models.ResourceConfig
 }
 
-// LoadConfig returns a Config with defaults applied.
+// LoadConfig returns a Config with defaults values applied.
 func LoadConfig() Config {
 	return Config{
 		ResourceConfig: models.ResourceConfig{

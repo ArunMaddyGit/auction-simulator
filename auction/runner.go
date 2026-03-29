@@ -27,46 +27,66 @@ func NewAuctionRunner(id string, item models.Item, pool *bidder.BidderPool, time
 	}
 }
 
-// Run runs one auction: each bidder gets the full impression (models.Item) concurrently.
-// The auction context times out after timeoutMS; bidders use that context in PlaceBid, so
-// once the deadline passes they do not contribute bids—AllBids and the winner reflect only
-// responses that cleared the context after simulated latency (closed auction, partial responses).
-// Run still waits for every bidder goroutine to finish before returning, so Duration may extend
-// past the timeout while stragglers complete. TimedOut is true when the deadline was hit.
-// A full simulator can run many Run calls concurrently (e.g. 40 auctions) with a shared pool.
+// Run runs one auction: each bidder gets the full impression/object (models.Item) concurrently.
+// The auction context times out after timeoutMS. Bidders use interruptible simulated latency,
+// so they stop and do not submit bids after the deadline. The winner is the highest bid among
+// bids received before close. When the deadline is hit, EndTime is set to the deadline and
+// Duration equals the configured timeout; otherwise EndTime is when all bidders finished.
 func (r *AuctionRunner) Run(ctx context.Context) models.AuctionResult {
 	startTime := time.Now()
-	auctionCtx, cancel := context.WithTimeout(ctx, time.Duration(r.timeoutMS)*time.Millisecond)
+	// Set the timeout duration and create a context with a timeout
+	timeoutDur := time.Duration(r.timeoutMS) * time.Millisecond
+	auctionCtx, cancel := context.WithTimeout(ctx, timeoutDur)
 	defer cancel()
 
+	// Get the list of bidders from the bidder pool
 	bidders := r.pool.Bidders()
+	// Create a channel to receive the bids
 	bidCh := make(chan models.Bid, len(bidders))
 
+	// Create a wait group to wait for all bidders to finish
 	var wg sync.WaitGroup
+
 	for _, b := range bidders {
 		wg.Add(1)
+		// Launch a goroutine for each bidder
 		go func(bdr *bidder.Bidder) {
+
 			defer wg.Done()
+			//Receive a bid from the bidder
 			bid, err := bdr.PlaceBid(auctionCtx, r.id, r.item)
+
+			// If the bid is not nil and there is no error, send the bid to the channel
 			if bid != nil && err == nil {
 				bidCh <- *bid
 			}
 		}(b)
 	}
 
+	// Launch a goroutine to wait for all bidders to finish
 	go func() {
 		wg.Wait()
+		// Close the channel to signal that all bidders have finished
 		close(bidCh)
 	}()
 
+	// Receive the bids from the channel and store them in the slice
 	var allBids []models.Bid
 	for bid := range bidCh {
 		allBids = append(allBids, bid)
 	}
 
+	// Check if the auction timed out
+	timedOut := auctionCtx.Err() == context.DeadlineExceeded
+	// Set the end time to the current time
 	endTime := time.Now()
+	// If the auction timed out, set the end time to the start time plus the timeout duration
+	if timedOut {
+		endTime = startTime.Add(timeoutDur)
+	}
 
 	var winningBid *models.Bid
+	// Find the winning bid
 	for i := range allBids {
 		if winningBid == nil || allBids[i].Amount > winningBid.Amount {
 			b := allBids[i]
@@ -74,8 +94,7 @@ func (r *AuctionRunner) Run(ctx context.Context) models.AuctionResult {
 		}
 	}
 
-	timedOut := auctionCtx.Err() == context.DeadlineExceeded
-
+	// Return the auction result
 	return models.AuctionResult{
 		AuctionID:    r.id,
 		Item:         r.item,

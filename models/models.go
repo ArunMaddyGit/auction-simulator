@@ -52,22 +52,20 @@ type AuctionResult struct {
 
 // SimulationSummary aggregates run statistics.
 type SimulationSummary struct {
-	TotalAuctions          int             `json:"total_auctions"`
-	CompletedAuctions      int             `json:"completed_auctions"`
-	TotalBidders           int             `json:"total_bidders"`
-	FirstAuctionStart      time.Time       `json:"first_auction_start"`
-	LastAuctionEnd         time.Time       `json:"last_auction_end"`
-	TotalDuration          time.Duration   `json:"total_duration"`
-	AverageAuctionDuration time.Duration   `json:"average_auction_duration"`
-	TotalBidsPlaced        int             `json:"total_bids_placed"`
-	AuctionsWithNoBids     int             `json:"auctions_with_no_bids"`
-	ResourceConfig         ResourceConfig  `json:"resource_config"`
+	TotalAuctions     int            `json:"total_auctions"`
+	CompletedAuctions int            `json:"completed_auctions"`
+	TotalBidders      int            `json:"total_bidders"`
+	FirstAuctionStart time.Time      `json:"first_auction_start"`
+	LastAuctionEnd    time.Time      `json:"last_auction_end"`
+	TotalDuration     time.Duration  `json:"total_duration"`
+	AuctionsWithNoBids int            `json:"auctions_with_no_bids"`
+	ResourceConfig    ResourceConfig `json:"resource_config"`
 }
 
 // ResourceConfig holds simulation resource limits.
 type ResourceConfig struct {
-	MaxVCPUs         int   `json:"max_vcpus"`
-	MaxMemoryMB      int64 `json:"max_memory_mb"`
+	MaxVCPUs         int   `json:"vcpus_limit"`
+	MaxMemoryMB      int64 `json:"memory_mb_limit"`
 	NumAuctions      int   `json:"num_auctions"`
 	NumBidders       int   `json:"num_bidders"`
 	AuctionTimeoutMS int   `json:"auction_timeout_ms"`

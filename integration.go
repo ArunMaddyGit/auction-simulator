@@ -10,7 +10,8 @@ import (
 	"auction-simulator/output"
 )
 
-// runIntegration runs manager.Run plus summary and text report writes (used by tests).
+// (used by tests only)
+// runIntegration runs manager.Run plus summary and text report writes
 func runIntegration(ctx context.Context, cfg config.Config, outputRoot string, seed int64, pretty, zeroLatency bool) (models.SimulationSummary, error) {
 	if err := cfg.Validate(); err != nil {
 		return models.SimulationSummary{}, err

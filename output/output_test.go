@@ -146,7 +146,7 @@ func TestWriteSummary_ValidJSON(t *testing.T) {
 	}
 }
 
-func TestWriteTextReport_ContainsAdFields(t *testing.T) {
+func TestWriteTextReport_ReportColumns(t *testing.T) {
 	dir := t.TempDir()
 	w, err := NewOutputWriter(dir, false)
 	if err != nil {
@@ -160,7 +160,6 @@ func TestWriteTextReport_ContainsAdFields(t *testing.T) {
 		FirstAuctionStart:  start,
 		LastAuctionEnd:     end,
 		TotalDuration:      end.Sub(start),
-		TotalBidsPlaced:    3,
 		AuctionsWithNoBids: 0,
 		ResourceConfig:     models.ResourceConfig{MaxVCPUs: 4, MaxMemoryMB: 256},
 	}
@@ -184,10 +183,13 @@ func TestWriteTextReport_ContainsAdFields(t *testing.T) {
 	s := string(data)
 	needles := []string{
 		"AUCTION SIMULATOR REPORT",
-		"AdUnitCode",
-		"MediaType",
+		"AuctionID",
 		"FloorPrice",
-		"CPM",
+		"WinningBid",
+		"WinnerBidderID",
+		"BidsReceived",
+		"Duration(ms)",
+		"TimedOut",
 	}
 	for _, n := range needles {
 		if !strings.Contains(s, n) {

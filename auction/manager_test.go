@@ -93,16 +93,11 @@ func TestManager_Run_SummaryFields(t *testing.T) {
 	if sum.TotalAuctions != cfg.NumAuctions {
 		t.Fatalf("TotalAuctions: want %d, got %d", cfg.NumAuctions, sum.TotalAuctions)
 	}
-	var bidSum int
 	var withBids int
 	for _, r := range m.Results() {
-		bidSum += r.BidsReceived
 		if r.BidsReceived > 0 {
 			withBids++
 		}
-	}
-	if sum.TotalBidsPlaced != bidSum {
-		t.Fatalf("TotalBidsPlaced: want %d, got %d", bidSum, sum.TotalBidsPlaced)
 	}
 	if sum.AuctionsWithNoBids+withBids != sum.TotalAuctions {
 		t.Fatalf("no-bid (%d) + with-bids (%d) != TotalAuctions (%d)",
